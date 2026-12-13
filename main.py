@@ -85,6 +85,17 @@ def _수치_변환(원값, 설정):
     return 값, None
 
 
+def _날짜_올바른가(날짜):
+    """YYYY-MM-DD 형식이며 실제로 존재하는 날짜인지 확인한다."""
+    if len(날짜) != 10 or 날짜[4] != "-" or 날짜[7] != "-":
+        return False
+    try:
+        date.fromisoformat(날짜)
+    except ValueError:
+        return False
+    return True
+
+
 def 정제(행들, 설정):
     """잘못된 행을 세고, (날짜, 분류, 수치) 목록으로 바꾼다."""
     남김 = []
@@ -108,11 +119,7 @@ def 정제(행들, 설정):
         if not 분류:
             버림["분류가 비어 있음"] += 1
             continue
-        try:
-            if len(날짜) != 10 or 날짜[4] != "-" or 날짜[7] != "-":
-                raise ValueError("날짜는 YYYY-MM-DD 형식이어야 합니다")
-            date.fromisoformat(날짜)
-        except ValueError:
+        if not _날짜_올바른가(날짜):
             버림["날짜가 올바르지 않음"] += 1
             continue
 
