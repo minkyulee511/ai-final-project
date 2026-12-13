@@ -311,7 +311,8 @@ def 창_띄우기(남김, 설정):
     그래프.pack(fill="x", pady=(4, 12))
     _그래프_그리기(그래프, 통계["날짜별"])
     그래프.bind(
-        "<Configure>", lambda event: _그래프_그리기(그래프, 통계["날짜별"])
+        "<Configure>",
+        lambda event: _그래프_그리기(event.widget, 통계["날짜별"]),
     )
 
     ttk.Label(바깥, text="정제된 기록").pack(anchor="w")
